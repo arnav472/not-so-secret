@@ -3,6 +3,14 @@ import "./App.css";
 
 
 /* =========================================================
+   ASSET PATH
+   Works both locally and on GitHub Pages
+   ========================================================= */
+
+const asset = (file) => `${import.meta.env.BASE_URL}${file}`;
+
+
+/* =========================================================
    COUNTDOWN
    ========================================================= */
 
@@ -277,11 +285,11 @@ function TopEasterEgg() {
 function PhotoCarousel() {
 
   const photos = [
-    "/photo1.jpeg",
-    "/photo2.jpeg",
-    "/photo3.jpeg",
-    "/photo4.jpeg",
-    "/photo5.jpeg",
+    asset("photo1.jpeg"),
+    asset("photo2.jpeg"),
+    asset("photo3.jpeg"),
+    asset("photo4.jpeg"),
+    asset("photo5.jpeg"),
   ];
 
 
@@ -441,42 +449,31 @@ function OpenWhen() {
 
     {
       title: "Open when you're missing me",
-
       symbol: "♡",
-
       message:
         "yes im available 24/7 for you my ma'am, aapka PA (yes still on that bedroom ke kone ek jagah dedo)",
     },
 
-
     {
       title: "Open when you're having a bad day",
-
       symbol: "☀",
-
       message:
         "my miss is the sunshine on the gloomiest of days, no way she's sad",
     },
 
-
     {
       title: "Open when you want to laugh",
-
       symbol: "☻",
-
       message:
         "MERE CHEHRE KI PHOTO DEKHLO (or after a haircut fr)",
     },
 
-
     {
       title:
         "Open when you want to know something I've never told you",
-
       symbol: "✦",
-
       message:
-        "there's nothing you dont know atp, youre everything ik tbh.",
+        "actually, idts there's nothing you dont know atp, youre everything ik tbh",
     },
 
   ];
@@ -598,28 +595,22 @@ function TimeMachine() {
   const startDate =
     new Date("2025-02-18T00:00:00");
 
-
   const today =
     new Date();
 
-
   const [slider, setSlider] =
     useState(100);
-
 
   const totalTime =
     today.getTime() -
     startDate.getTime();
 
-
   const selectedTime =
     startDate.getTime() +
     (totalTime * slider) / 100;
 
-
   const selectedDate =
     new Date(selectedTime);
-
 
   const formattedDate =
     selectedDate.toLocaleDateString(
@@ -631,7 +622,6 @@ function TimeMachine() {
       }
     );
 
-
   const daysTogether =
     Math.max(
       0,
@@ -641,77 +631,6 @@ function TimeMachine() {
         (1000 * 60 * 60 * 24)
       )
     );
-
-
-  const isSameDay = (dateA, dateB) => {
-
-    return (
-      dateA.getFullYear() === dateB.getFullYear() &&
-      dateA.getMonth() === dateB.getMonth() &&
-      dateA.getDate() === dateB.getDate()
-    );
-
-  };
-
-
-  const milestones = [
-
-    {
-      date:
-        new Date("2025-02-18T00:00:00"),
-
-      message:
-        "day 1",
-    },
-
-
-    {
-      date:
-        new Date("2025-08-18T00:00:00"),
-
-      message:
-        "6 months of us",
-    },
-
-
-    {
-      date:
-        new Date("2026-02-18T00:00:00"),
-
-      message:
-        "one whole year??",
-    },
-
-  ];
-
-
-  let milestoneMessage =
-    "yes we still going baby";
-
-
-  for (const milestone of milestones) {
-
-    if (
-      isSameDay(
-        selectedDate,
-        milestone.date
-      )
-    ) {
-
-      milestoneMessage =
-        milestone.message;
-
-      break;
-
-    }
-
-  }
-
-
-  if (slider >= 99.95) {
-    milestoneMessage =
-      "yes we still going baby";
-  }
 
 
   return (
@@ -778,7 +697,7 @@ function TimeMachine() {
           </span>
 
           <p>
-            {milestoneMessage}
+            yes we still going baby
           </p>
 
           <span>
@@ -859,34 +778,23 @@ function MessageSection() {
 
       <div className="message-line" />
 
-
       <p className="tiny-label">
         01 / 01
       </p>
 
-
       <h2>
-
         what started with playful
         <br />
-
         friendly banters, turned out
         <br />
-
         to be the best days of my life.
-
       </h2>
 
-
       <p className="message-text">
-
         forever grateful for having you
         <br />
-
         in my life, meri shatakshi
-
       </p>
-
 
     </section>
   );
@@ -903,10 +811,8 @@ function Secret() {
   const [password, setPassword] =
     useState("");
 
-
   const [unlocked, setUnlocked] =
     useState(false);
-
 
   const [wrong, setWrong] =
     useState(false);
@@ -1165,10 +1071,11 @@ function App() {
         .then(() => {
           setMusicPlaying(true);
         })
-        .catch(() => {
+        .catch((error) => {
 
-          alert(
-            "Add your song as public/song.mp3 first ♡"
+          console.error(
+            "Could not play music:",
+            error
           );
 
         });
@@ -1194,10 +1101,11 @@ function App() {
       <audio
         id="bg-music"
         loop
+        preload="auto"
       >
 
         <source
-          src="/song.mp3"
+          src={asset("song1.mp3")}
           type="audio/mpeg"
         />
 
